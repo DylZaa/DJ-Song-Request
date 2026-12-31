@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a10"><meta name="description" content="Send a song request to the DJ.">
+  <title>DJ Song Requests</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="customer-view" class="customer-shell">
+    <div class="brand-mark"><span class="brand-dot"></span> LIVE DJ REQUESTS</div>
+    <section class="request-card">
+      <div class="eyebrow">YOUR NIGHT. YOUR MUSIC.</div>
+      <h1>REQUEST <span>A SONG</span></h1>
+      <p class="intro">Got a tune you want to hear? Send your request to the DJ!</p>
+      <form id="request-form" autocomplete="off">
+        <label for="artist">Artist Name</label>
+        <input id="artist" name="artist" type="text" maxlength="100" placeholder="e.g. Calvin Harris" required>
+        <label for="song">Song Title</label>
+        <input id="song" name="song" type="text" maxlength="150" placeholder="e.g. Feel So Close" required>
+        <button id="submit-request" class="primary-button" type="submit">SUBMIT REQUEST <span aria-hidden="true">↗</span></button>
+      </form>
+      <div id="customer-message" class="message" role="status" aria-live="polite"></div>
+      <div class="privacy-note"><span>✦</span> Your request goes straight to the DJ.</div>
+    </section>
+    <footer>MADE FOR THE MUSIC. <span>ENJOY YOUR NIGHT.</span></footer>
+  </main>
+
+  <main id="dashboard-view" class="dashboard-shell hidden">
+    <header class="dash-topbar"><div class="dash-brand"><span class="brand-dot"></span> DJ CONTROL ROOM</div><div id="connection-state" class="connection"><i></i> CONNECTING</div></header>
+    <section id="login-panel" class="login-wrap">
+      <div class="login-card"><div class="eyebrow">PRIVATE ACCESS</div><h1>DJ <span>DASHBOARD</span></h1><p>Sign in to manage tonight's requests.</p>
+        <form id="login-form"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary-button" type="submit">SIGN IN</button></form><div id="login-message" class="message" role="status"></div>
+      </div>
+    </section>
+    <section id="dashboard-content" class="dash-content hidden">
+      <div class="dash-heading"><div><div class="eyebrow">LIVE REQUEST MANAGEMENT</div><h1>Tonight's <span>Requests</span></h1><p>Review incoming tracks and build your approved queue.</p></div><button id="logout-button" class="outline-button">LOG OUT</button></div>
+      <div class="stats-grid"><div class="stat-card waiting-stat"><span>WAITING</span><strong id="waiting-count">0</strong><small>Awaiting your decision</small></div><div class="stat-card"><span>APPROVED</span><strong id="approved-count">0</strong><small>Ready for your playlist</small></div><div class="stat-card"><span>PLAYED</span><strong id="played-count">0</strong><small>Completed requests</small></div><div class="stat-card"><span>DECLINED</span><strong id="declined-count">0</strong><small>Not selected</small></div></div>
+      <div class="dash-grid">
+        <section class="panel requests-panel"><div class="panel-heading"><div><div class="eyebrow">INBOX</div><h2>Song requests</h2></div><span id="live-pill" class="live-pill">● LIVE</span></div>
+          <div class="toolbar"><input id="search-requests" type="search" placeholder="Search artist or song…" aria-label="Search requests"><select id="filter-status" aria-label="Filter requests"><option value="all">All requests</option><option value="pending">Waiting</option><option value="approved">Approved</option><option value="declined">Declined</option><option value="played">Played</option></select></div>
+          <div id="requests-list" class="requests-list"><div class="empty-state">Sign in to load requests.</div></div>
+        </section>
+        <aside class="side-column">
+          <section class="panel queue-panel"><div class="eyebrow">YOUR PLAYLIST QUEUE</div><h2>Approved tracks</h2><p class="panel-subtitle">Manually find and add these tracks to your DJ software.</p><div id="approved-queue" class="queue-list"><div class="empty-state">No approved requests yet.</div></div></section>
+          <section class="panel qr-panel"><div class="eyebrow">LET THE CROWD JOIN IN</div><h2>SCAN TO REQUEST A SONG</h2><p class="panel-subtitle">Display this QR code at your DJ booth.</p><div id="qr-holder" class="qr-holder"><span>QR CODE WILL APPEAR HERE</span></div><button id="download-qr" class="outline-button full-button" type="button">DOWNLOAD QR AS PNG</button><p id="qr-note" class="tiny-note"></p></section>
+          <section class="panel maintenance-panel"><div class="eyebrow">HOUSEKEEPING</div><h2>Completed requests</h2><p class="panel-subtitle">Remove all played requests from the database.</p><button id="clear-played" class="danger-button" type="button">CLEAR PLAYED REQUESTS</button></section>
+        </aside>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body></html>
